@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>건강한 선택 - 청소년을 위한 건강한 생활 도우미</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>💖 따뜻한 마음으로 함께해요 💖</h1>
+            <p>당신의 건강한 선택을 응원하며, 언제나 당신 편에서 지켜보고 있어요</p>
+        </header>
+        
+        <nav class="nav">
+            <button class="nav-link active" data-page="diary">선택 일기</button>
+            <button class="nav-link" data-page="simulation">상황 시뮬레이션</button>
+            <button class="nav-link" data-page="stress-relief">스트레스 해소</button>
+        </nav>
+
+        <main class="main">
+            <!-- 선택 일기 페이지 -->
+            <div id="diary-page" class="page active">
+                <h2>💕 오늘의 선택 일기 💕</h2>
+                <div class="page-intro">
+                    <p>힘든 하루였나요? 괜찮아요. 당신의 솔직한 마음을 여기에 털어놓아 보세요. 
+                    실수해도 괜찮고, 완벽하지 않아도 괜찮아요. 중요한 건 오늘 하루를 되돌아보고 
+                    내일을 위해 한 걸음씩 나아가는 마음이니까요. 💚</p>
+                </div>
+                
+                <form id="diary-form" class="form">
+                    <div class="form-group">
+                        <label>날짜</label>
+                        <input type="date" id="diary-date" class="input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>오늘 담배를 피웠나요?</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="smoking" value="true">
+                                예
+                            </label>
+                            <label>
+                                <input type="radio" name="smoking" value="false" checked>
+                                아니요
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="smoking-reason-group" class="form-group" style="display: none;">
+                        <label>담배를 피운 이유는?</label>
+                        <select id="smoking-reason" class="select">
+                            <option value="">선택해주세요</option>
+                            <option value="스트레스">스트레스</option>
+                            <option value="친구들과 어울리기">친구들과 어울리기</option>
+                            <option value="습관">습관</option>
+                            <option value="호기심">호기심</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>오늘 술을 마셨나요?</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="drinking" value="true">
+                                예
+                            </label>
+                            <label>
+                                <input type="radio" name="drinking" value="false" checked>
+                                아니요
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="drinking-reason-group" class="form-group" style="display: none;">
+                        <label>술을 마신 이유는?</label>
+                        <select id="drinking-reason" class="select">
+                            <option value="">선택해주세요</option>
+                            <option value="스트레스">스트레스</option>
+                            <option value="친구들과 어울리기">친구들과 어울리기</option>
+                            <option value="호기심">호기심</option>
+                            <option value="특별한 날">특별한 날</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>오늘의 감정은?</label>
+                        <select id="emotion" class="select" required>
+                            <option value="">선택해주세요</option>
+                            <option value="행복">행복</option>
+                            <option value="스트레스">스트레스</option>
+                            <option value="불안">불안</option>
+                            <option value="우울">우울</option>
+                            <option value="화남">화남</option>
+                            <option value="평온">평온</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>기타 메모</label>
+                        <textarea id="notes" placeholder="오늘 있었던 일이나 느낀 점을 적어보세요" class="textarea"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">일기 저장</button>
+                </form>
+
+                <div id="diary-entries" class="entries" style="display: none;">
+                    <h3>지난 기록들</h3>
+                    <div id="entries-list"></div>
+                </div>
+            </div>
+
+            <!-- 시뮬레이션 페이지 -->
+            <div id="simulation-page" class="page">
+                <h2>🌟 상황 시뮬레이션 🌟</h2>
+                <div class="page-intro">
+                    <p>실제 상황에서 어떤 선택을 할지 미리 연습해볼 수 있어요. 
+                    틀려도 괜찮아요! 여기서는 얼마든지 다시 시도할 수 있거든요. 
+                    당신의 현명한 판단력을 믿어요. 천천히 생각해보세요. 🤗</p>
+                </div>
+                <div id="simulation-progress" class="simulation-progress"></div>
+                
+                <div id="scenario-card" class="scenario-card">
+                    <h3 id="scenario-title"></h3>
+                    <p id="scenario-description" class="scenario-description"></p>
+                    
+                    <div id="choices" class="choices"></div>
+                    
+                    <div id="result" class="result" style="display: none;">
+                        <h4>결과:</h4>
+                        <p id="result-text"></p>
+                        <div id="points" class="points"></div>
+                        <button id="next-btn" class="btn btn-primary">다음 상황</button>
+                    </div>
+                </div>
+                
+                <div id="total-points" class="total-points">현재 점수: 0점</div>
+            </div>
+
+            <!-- 스트레스 해소 페이지 -->
+            <div id="stress-relief-page" class="page">
+                <h2>🌈 마음 치유 공간 🌈</h2>
+                <div class="page-intro">
+                    <p>마음이 무거울 때, 혼자라고 느껴질 때, 여기로 와주세요. 
+                    당신의 감정은 소중하고 모든 감정이 괜찮아요. 
+                    함께 마음을 달래고 다시 웃을 수 있는 방법을 찾아봐요. 
+                    당신은 혼자가 아니에요. 💛</p>
+                </div>
+                
+                <div class="section">
+                    <h3>현재 감정을 선택해주세요</h3>
+                    <div id="emotion-grid" class="emotion-grid"></div>
+                </div>
+
+                <div id="activities-section" class="section" style="display: none;">
+                    <h3 id="selected-emotion-title"></h3>
+                    <div id="activities" class="activities"></div>
+                </div>
+
+                <div id="completed-section" class="section" style="display: none;">
+                    <h3>최근 완료한 활동</h3>
+                    <div id="completed-activities" class="completed-activities"></div>
+                </div>
+
+                <div class="section">
+                    <h3>긴급 도움말</h3>
+                    <div class="help-cards">
+                        <div class="help-card emergency">
+                            <h4>💚 힘들 때는 언제든 연락하세요 💚</h4>
+                            <p>당신의 생명은 너무나 소중해요</p>
+                            <p>청소년 상담전화: <strong>1388</strong></p>
+                            <p>생명의전화: <strong>1588-9191</strong></p>
+                            <p><small>24시간 언제든 당신을 기다리고 있어요</small></p>
+                        </div>
+                        <div class="help-card">
+                            <h4>🤝 따뜻한 마음으로 상담해드려요</h4>
+                            <p>청소년사이버상담센터</p>
+                            <p>www.cyber1388.kr</p>
+                            <p><small>혼자 고민하지 말고 함께 이야기해요</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
